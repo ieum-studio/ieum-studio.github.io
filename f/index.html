@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>일행 친구 요청</title>
+<meta name="description" content="일행 앱의 친구 추가 링크입니다.">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="일행 친구 요청">
+<meta property="og:description" content="일행 앱에서 친구 요청을 보내세요.">
+<meta property="og:image" content="https://ieum-studio.github.io/og-invite.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="robots" content="noindex">
+<script>
+// 사파리 위쪽에 "열기" 띠를 띄운다(Smart App Banner). 토큰 모양(22자)일 때만 같은 주소를 앱에 넘긴다.
+(function () {
+  var t = new URLSearchParams(location.search).get("t");
+  var arg = t && /^[A-Za-z0-9_-]{22}$/.test(t) ? ", app-argument=https://ieum-studio.github.io/f/?t=" + t : "";
+  document.write('<meta name="apple-itunes-app" content="app-id=6828860617' + arg + '">');
+})();
+</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-head"><div class="inner">
+<a class="logo company" href="../index.html"></a>
+<nav aria-label="주요 메뉴"><a href="../support.html">고객지원</a></nav>
+</div></header>
+<main class="inner">
+<h1>일행 친구 추가 링크예요</h1>
+<p class="sub">일행 앱이 있으면 이 링크를 눌렀을 때 앱이 열리고 친구 요청을 보낼 수 있어요. 링크를 보낸 사람이 수락하면 친구가 돼요.</p>
+<p id="open-row" hidden><a class="copy" id="open" href="#" style="display:inline-flex;align-items:center;text-decoration:none">일행 앱에서 열기</a></p>
+<p id="play-row" hidden><a class="copy" href="https://play.google.com/store/apps/details?id=studio.ieum.onetap" style="display:inline-flex;align-items:center;text-decoration:none">Google Play에서 받기</a></p>
+<p class="sub" id="guide">앱이 없으면 먼저 받은 뒤, 받은 메시지의 링크를 다시 눌러 주세요.</p>
+<p class="sub"><strong>친구가 되어도 내 위치나 방 참여 여부는 보이지 않아요.</strong></p>
+<p class="sub">링크는 만든 날부터 7일 동안 쓸 수 있어요. 열리지 않으면 링크를 보낸 사람에게 새 링크를 부탁하세요.</p>
+<div class="note">아이폰과 애플워치용은 <a href="https://apps.apple.com/kr/app/id6828860617">App Store</a>에서, 안드로이드 폰과 Wear OS용은 <a href="https://play.google.com/store/apps/details?id=studio.ieum.onetap">Google Play</a>에서 받을 수 있어요.</div>
+</main>
+<footer class="site-foot"><div class="inner">
+<span class="foot-brand company"></span>
+<nav class="foot-links" aria-label="안내"><a href="../privacy.html">개인정보 처리방침</a><a href="../delete-account.html">계정 삭제</a><a href="../support.html">고객지원</a></nav>
+<span>© <span class="company"></span></span>
+</div></footer>
+<script>
+// 주소의 t 값만 읽는다. 서버 호출, 저장, 외부 자원 없음. 토큰을 화면에 글자로 보이지 않고, 링크 주인의 닉네임도 없다(HF-23).
+(function () {
+  if (/Android/i.test(navigator.userAgent)) document.getElementById("play-row").hidden = false;
+  var t = new URLSearchParams(location.search).get("t");
+  if (!t || !/^[A-Za-z0-9_-]{22}$/.test(t)) {
+    document.getElementById("guide").textContent = "링크 주소가 온전하지 않아요. 받은 메시지의 링크를 다시 눌러 주세요.";
+    return;
+  }
+  // 카카오톡 안 브라우저에서는 링크가 앱으로 넘어가지 않는다. 바깥으로 열어 일행 앱이 받게 한다(아이폰만, /j/와 같음).
+  if (/KAKAOTALK/i.test(navigator.userAgent) && /iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    document.getElementById("open").href = "kakaotalk://web/openExternal?url=" + encodeURIComponent("https://ieum-studio.github.io/f/?t=" + t);
+    document.getElementById("open-row").hidden = false;
+  }
+})();
+</script>
+</body>
+</html>
